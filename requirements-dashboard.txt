@@ -1,0 +1,2 @@
+# Lightweight web deployment dependencies. GNN libraries are only needed for experiments.
+-e .

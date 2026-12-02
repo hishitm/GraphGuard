@@ -173,4 +173,3 @@ Only include results generated and independently checked for the chosen real dat
 ## Screenshots
 
 The dashboard is interactive; capture a screenshot from the running local Streamlit page using your operating system's screenshot tool. No screenshot is committed because the dataset and displayed metric values depend on the selected input and model.
-
