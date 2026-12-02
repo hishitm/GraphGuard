@@ -1,0 +1,66 @@
+{
+  "run_date": "2026-12-02",
+  "dataset": {
+    "name": "Fraud Detection Handbook simulated transaction data",
+    "source": "https://github.com/Fraud-Detection-Handbook/simulated-data-raw",
+    "source_revision": "6e67dbd0a3bfe0d7ec33abc4bce5f37cd4ff0d6a",
+    "window": ["2018-04-01", "2018-04-03"],
+    "license_note": "The raw-data repository does not state an explicit dataset license; raw data is not included in this project.",
+    "synthetic": true,
+    "source_to_graphguard_mapping": {
+      "TRANSACTION_ID": "transaction_id",
+      "TX_DATETIME": "timestamp",
+      "TX_AMOUNT": "amount",
+      "CUSTOMER_ID": "card_id",
+      "TERMINAL_ID": "merchant_id",
+      "TX_FRAUD": "is_fraud"
+    }
+  },
+  "data_quality": {
+    "rows": 28818,
+    "fraud_count": 31,
+    "fraud_rate": 0.001075716566035117,
+    "missing_cells": 0
+  },
+  "protocol": {
+    "split": "chronological 65/15/20",
+    "split_sizes": {"train": 18731, "validation": 4323, "test": 5764},
+    "test_positive_count": 8,
+    "graph": {
+      "relations": ["card_id", "merchant_id"],
+      "lookback_days": 90,
+      "max_neighbors_per_relation": 5,
+      "edges": 126078,
+      "direction": "past to future",
+      "labels_used_in_graph": false
+    },
+    "model": "Logistic Regression",
+    "tabular_features": ["amount", "txn_hour", "txn_weekday", "txn_is_weekend", "log_amount"],
+    "gnn_trained_on_this_dataset": false
+  },
+  "held_out_test": {
+    "validation_selected_threshold": {
+      "threshold": 0.9605836064960268,
+      "precision": 0.043478260869565216,
+      "recall": 0.375,
+      "f1": 0.07792207792207792,
+      "roc_auc": 0.6234146977067407,
+      "pr_auc": 0.26668940945675423,
+      "confusion_matrix_actual_rows_predicted_columns": [[5690, 66], [5, 3]],
+      "false_positives": 66,
+      "false_negatives": 5
+    },
+    "dashboard_default_threshold": {
+      "threshold": 0.5,
+      "precision": 0.005,
+      "recall": 0.5,
+      "f1": 0.01,
+      "roc_auc": 0.623,
+      "pr_auc": 0.267,
+      "confusion_matrix_actual_rows_predicted_columns": [[4963, 793], [4, 4]],
+      "false_positives": 793,
+      "false_negatives": 4
+    }
+  },
+  "interpretation": "Exploratory integration run only. The test partition contains eight positive examples; operating-point estimates are unstable and do not establish generalization. The data is simulator-generated and these metrics are not claims about real-world fraud detection."
+}

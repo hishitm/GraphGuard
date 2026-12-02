@@ -2,6 +2,17 @@
 
 **Graph neural network research for financial transaction fraud detection.** GraphGuard is a reproducible academic research prototype, not a production fraud decision system. It includes a deterministic synthetic demo dataset, a temporal feature pipeline, tabular baselines, temporal entity graphs, optional PyTorch Geometric models, evaluation, explanations and a Streamlit dashboard.
 
+[![CI](https://github.com/hishitm/GraphGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/hishitm/GraphGuard/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Live demo](https://img.shields.io/badge/demo-live-2ea44f)](https://graphguard-research.onrender.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**Live demo:** [graphguard-research.onrender.com](https://graphguard-research.onrender.com/) · **Research notes:** [experiment log](docs/EXPERIMENT_LOG.md) · **Methodology:** [leakage and evaluation protocol](docs/METHODOLOGY.md)
+
+## Research question
+
+**Do temporal links between transactions that share entities improve fraud ranking over tabular baselines when evaluation follows time?** The project implements the data and model pipeline needed to investigate this question. A graph-based gain is a hypothesis to test, not an assumed outcome.
+
 > **Data honesty:** `data/sample_transactions.csv` is wholly synthetic and deliberately contains a learnable planted fraud signal. Its metrics are only a software demonstration. No real-world performance is claimed. The repository does not include licensed IEEE-CIS data or model results from that dataset.
 
 ## Quick start
@@ -32,7 +43,7 @@ python scripts/run_experiment.py --data data/your_transactions.csv --output repo
 
 The experiment selects a decision threshold using validation data and evaluates once on the later test window. Results name the data source and missing optional GNN capability explicitly. Re-run after changing code, random seed, feature choices or thresholds; do not compare metrics without recording these settings.
 
-The completed demonstration run is recorded in `reports/synthetic_metrics_full.json`. All six models ran on the same 1,200-row synthetic dataset and seed, with 240 chronological test rows. Its test set contains only five fraud examples; the recorded PR-AUCs (Logistic Regression 0.092, Random Forest 0.040, XGBoost 0.031, GCN 0.019, GraphSAGE 0.038, GAT 0.022) are a software smoke result, not evidence for a real fraud system.
+The synthetic six-model smoke experiment is recorded in `reports/synthetic_metrics_full.json`. It uses one seed and a 240-row temporal test window; the fraud count is intentionally small, so treat it as evidence that the experiment code runs rather than as a model-quality comparison. A separate three-day sample from the Fraud Detection Handbook simulator was checked end to end; its data provenance, split, graph, metrics and caveats are recorded in the [experiment log](docs/EXPERIMENT_LOG.md). The project does not claim real-world fraud-detection performance.
 
 ## Architecture
 
@@ -136,7 +147,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-Tests cover deterministic sample generation, train-only temporal preparation, target/entity exclusion, temporal edge direction and label independence, and evaluation behavior. They are software checks, not evidence of fraud-detection quality. No test suite has been run as part of initial repository creation.
+Tests cover deterministic sample generation, train-only temporal preparation, target/entity exclusion, temporal edge direction and label independence, and evaluation behavior. They are software checks, not evidence of fraud-detection quality. GitHub Actions runs the existing test suite on supported Python versions for pushes and pull requests.
 
 ## Limitations
 
@@ -147,6 +158,16 @@ Tests cover deterministic sample generation, train-only temporal preparation, ta
 - Missing values are imputed; missingness can itself be informative and may need explicit indicators.
 - No causal inference, human adjudication interface, privacy review, fairness audit, regulatory assessment or production controls are included.
 - Fraud predictions can harm legitimate customers. This code is not suitable for autonomous financial decisions.
+
+## Project materials
+
+- [Experiment log](docs/EXPERIMENT_LOG.md): dataset provenance, transformations, measured runs and interpretation.
+- [Methodology](docs/METHODOLOGY.md): temporal splits, graph construction and class-imbalance protocol.
+- [Dataset notes](docs/DATASET.md): sample data and acquisition guidance.
+- [Contribution guide](CONTRIBUTING.md): expectations for reproducibility and data handling.
+- [Citation metadata](CITATION.cff): repository citation details.
+
+The source code is licensed under MIT. Dataset terms are separate; the repository does not bundle IEEE-CIS or other restricted third-party raw data.
 
 ## Suggested 15–25 page research report
 
@@ -172,4 +193,4 @@ Only include results generated and independently checked for the chosen real dat
 
 ## Screenshots
 
-The dashboard is interactive; capture a screenshot from the running local Streamlit page using your operating system's screenshot tool. No screenshot is committed because the dataset and displayed metric values depend on the selected input and model.
+The dashboard is interactive; its displayed values depend on the selected input and model. To capture a current screenshot, run the app locally and use your operating system's screenshot tool. Do not present a synthetic-data screenshot as a real-data result.

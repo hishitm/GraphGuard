@@ -12,6 +12,12 @@ dependencies = [
   "plotly>=5.18", "streamlit>=1.50", "xgboost>=2.0", "shap>=0.44", "joblib>=1.3"
 ]
 
+[project.urls]
+Homepage = "https://graphguard-research.onrender.com/"
+Repository = "https://github.com/hishitm/GraphGuard"
+Documentation = "https://github.com/hishitm/GraphGuard/tree/main/docs"
+Issues = "https://github.com/hishitm/GraphGuard/issues"
+
 [project.optional-dependencies]
 gnn = ["torch>=2.2", "torch-geometric>=2.5"]
 dev = ["pytest>=8", "ruff>=0.4"]
